@@ -1,30 +1,32 @@
-[English guide](README.en.md)
+English · [Guía en español](README.es.md)
 
 # Riff Stage Haptics
 
-Aplicación local para Windows. DualSense Edge por USB y Stage Tour en primer plano.
+A local Windows app that sends USB vibration to a DualSense Edge when you strum a RiffMaster PS4 guitar. It can run alongside Stage Tour.
 
-## Uso
+## Quick start
 
-1. Detén los puentes anteriores para evitar que dos programas escriban al mismo mando.
-2. Abre RiffStageHaptics.exe. Para iniciar automáticamente, ejecútalo con el argumento --auto. Ajusta la intensidad o usa Probar pulso USB en el panel.
-3. Elige el modo y pulsa Iniciar. Vuelve al juego.
-4. Ctrl+Shift+F10 detiene la sesión y abre el panel. Detener también apaga la salida.
+1. Connect the RiffMaster PS4 and DualSense Edge to the PC via USB.
+2. Download `RiffStageHaptics.exe` from this repository and open it.
+3. Leave the mode on **Rasgueo inmediato** and intensity at **100%**, or adjust the intensity in the panel.
+4. Click **Iniciar**, then return to the game.
+5. Press **Ctrl+Shift+F10** to stop the bridge and reopen the panel. You can also click **Detener**.
 
-Esta versión inicia al 100 % y selecciona Rasgueo inmediato de forma predeterminada. Al rasguear con uno o varios trastes presionados, vibra hasta que cambie esa combinación. Un rasgueo sin trastes dura 110 ms. Los pulsos de prueba usan la intensidad seleccionada.
+To start the bridge automatically when opening the executable, pass `--auto` as a command-line argument. You can add this argument to the target of a Windows shortcut.
 
-La duración sigue los trastes físicos. El programa no conoce la duración de la nota en el juego. Si mantienes el mismo traste entre notas, la vibración también continúa. La lectura de los trastes usa los bytes 46 y 47 del informe HID de 64 bytes descritos en [dipper](https://github.com/Najatski/dipper/blob/main/dipper.pyw). Si el dispositivo entrega un informe corto, se usa el pulso de 110 ms.
+Close other haptic bridges before starting. The USB connection is required. Use **Probar pulso USB** to send an 800 ms test pulse from the panel.
 
-## Modos
+## How vibration works
 
-- Aciertos estimados usa aumentos estables de la puntuación visible. Puede incluir puntos de notas sostenidas y omitir aumentos rápidos. La zona de lectura está ajustada al HUD observado en 16:9. Requiere que Windows pueda capturar la imagen del juego.
-- Rasgueo inmediato usa el HID de RiffMaster PS4 USB y pulsa con cada rasgueo. Incluye los rasgueos fallidos. Selecciónalo para comprobar la vibración rápida.
+- In **Rasgueo inmediato**, strumming while holding one or more frets starts vibration. It continues until the held fret combination changes. An open strum produces a 110 ms pulse.
+- The bridge follows the physical fret buttons. Holding the same chord between notes also keeps the vibration on. It does not know the actual note duration in the game.
+- **Aciertos estimados** uses increases in the visible Stage Tour score. This experimental mode can miss rapid changes or include points from sustained notes. It has not been validated for exact hit-only feedback.
+- If the guitar sends a short HID report without fret data, the bridge uses a 110 ms pulse.
 
-El panel cuenta los pulsos enviados a Windows, los rasgueos detectados en el modo inmediato y los cambios de puntuación en el modo estimado. La aceptación de una escritura USB no garantiza una sensación física.
+Windows accepting a USB report does not guarantee that the controller will physically vibrate. Use the test button to check the output.
 
-## Estado de verificación
+## Build from source
 
-El pulso USB y el puente de rasgueo anterior fueron confirmados físicamente por el usuario. El lector de puntuación previo llegó a leer 0 sin detectar incrementos en la última prueba. Esta versión integra ambos modos y conserva el diagnóstico. La vibración exclusiva por acierto real sigue pendiente de validación con aumentos visibles de puntuación. No hay acceso a eventos internos del juego.
+Run `Compilar.bat` on Windows with .NET Framework 4 installed. It uses the framework's C# compiler to build `RiffStageHaptics.exe`. The repository also includes source files for hardware-independent tests.
 
-No instala controladores, modifica el juego ni guarda capturas. Compilar.bat utiliza el compilador de .NET Framework incluido en Windows. Los archivos SelfTest.cs y ScoreReaderTest.cs contienen pruebas sin dispositivos.
-
+The app does not install drivers, modify the game, or save screenshots. The experimental score reader requires the game to be in the foreground and its HUD to be capturable.
