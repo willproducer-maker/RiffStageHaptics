@@ -1,3 +1,5 @@
+[English guide](README.en.md)
+
 # Riff Stage Haptics
 
 Aplicación local para Windows. DualSense Edge por USB y Stage Tour en primer plano.
