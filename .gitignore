@@ -1,0 +1,6 @@
+*.pdb
+*.obj
+*Test.exe
+bin/
+obj/
+.vs/
